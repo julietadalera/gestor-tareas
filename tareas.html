@@ -4,11 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mis tareas | Gestor de Tareas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header>
-    <h1>Gestor de Tareas</h1>
+    <a class="marca" href="index.html">
+      <img src="img/logo.svg" alt="Logo del Gestor de Tareas: una marca de verificación blanca sobre fondo azul" width="48" height="48">
+      <span>Gestor de Tareas</span>
+    </a>
     <nav aria-label="Navegación principal">
       <ul>
         <li><a href="index.html">Inicio</a></li>
@@ -18,36 +26,38 @@
     </nav>
   </header>
 
-  <main>
-    <section aria-labelledby="titulo-filtros">
-      <h2 id="titulo-filtros">Filtrar tareas</h2>
-      <form action="tareas.html" method="get">
-        <p>
-          <label for="buscar">Buscar por título</label><br>
+  <main id="contenido" class="layout-lateral">
+    <section class="tarjeta ancho-completo" aria-labelledby="titulo-filtros">
+      <h1 id="titulo-filtros">Filtrar tareas</h1>
+      <form class="filtros" action="tareas.html" method="get">
+        <p class="campo">
+          <label for="buscar">Buscar por título</label>
           <input type="search" id="buscar" name="buscar" placeholder="Escribe una palabra">
         </p>
-        <p>
-          <label for="filtro-estado">Estado</label><br>
+        <p class="campo">
+          <label for="filtro-estado">Estado</label>
           <select id="filtro-estado" name="estado">
             <option value="todas" selected>Todas</option>
             <option value="pendiente">Pendientes</option>
             <option value="completada">Completadas</option>
           </select>
         </p>
-        <p>
+        <p class="campo">
           <label for="desde">Desde</label>
           <input type="date" id="desde" name="desde">
+        </p>
+        <p class="campo">
           <label for="hasta">Hasta</label>
           <input type="date" id="hasta" name="hasta">
         </p>
-        <p>
-          <button type="submit">Aplicar filtros</button>
-          <button type="reset">Quitar filtros</button>
+        <p class="acciones">
+          <button type="submit" class="btn btn-primario">Aplicar filtros</button>
+          <button type="reset" class="btn btn-secundario">Quitar filtros</button>
         </p>
       </form>
     </section>
 
-    <section aria-labelledby="titulo-listado">
+    <section class="tarjeta" aria-labelledby="titulo-listado">
       <h2 id="titulo-listado">Listado de tareas</h2>
 
       <table>
@@ -64,62 +74,61 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row">1</th>
-            <td>Entregar Sprint 1</td>
-            <td>Subir el PDF con capturas y enlace del repositorio al Moodle.</td>
-            <td><time datetime="2026-11-20">20/11/2026</time></td>
-            <td>Pendiente</td>
-            <td>
-              <button type="button">Completar</button>
-              <button type="button">Eliminar</button>
+            <th scope="row" data-label="N.º">1</th>
+            <td data-label="Título">Entregar Sprint 2</td>
+            <td data-label="Descripción">Subir el PDF con capturas Desktop/Mobile y enlaces al Moodle.</td>
+            <td data-label="Fecha límite"><time datetime="2026-11-27">27/11/2026</time></td>
+            <td data-label="Estado"><span class="estado estado-pendiente">Pendiente</span></td>
+            <td data-label="Acciones" class="celda-acciones">
+              <button type="button" class="btn btn-exito btn-chico">Completar</button>
+              <button type="button" class="btn btn-peligro btn-chico">Eliminar</button>
             </td>
           </tr>
           <tr>
-            <th scope="row">2</th>
-            <td>Preparar README</td>
-            <td>Documentar objetivo del proyecto e integrantes.</td>
-            <td><time datetime="2026-11-18">18/11/2026</time></td>
-            <td>Completada</td>
-            <td>
-              <button type="button">Eliminar</button>
+            <th scope="row" data-label="N.º">2</th>
+            <td data-label="Título">Preparar README</td>
+            <td data-label="Descripción">Documentar objetivo del proyecto e integrantes.</td>
+            <td data-label="Fecha límite"><time datetime="2026-11-18">18/11/2026</time></td>
+            <td data-label="Estado"><span class="estado estado-completada">Completada</span></td>
+            <td data-label="Acciones" class="celda-acciones">
+              <button type="button" class="btn btn-peligro btn-chico">Eliminar</button>
             </td>
           </tr>
           <tr>
-            <th scope="row">3</th>
-            <td>Estudiar para el examen</td>
-            <td>Repasar HTML5 semántico y formularios.</td>
-            <td><time datetime="2026-11-25">25/11/2026</time></td>
-            <td>Pendiente</td>
-            <td>
-              <button type="button">Completar</button>
-              <button type="button">Eliminar</button>
+            <th scope="row" data-label="N.º">3</th>
+            <td data-label="Título">Estudiar para el examen</td>
+            <td data-label="Descripción">Repasar CSS3, Flexbox y Grid.</td>
+            <td data-label="Fecha límite"><time datetime="2026-12-05">05/12/2026</time></td>
+            <td data-label="Estado"><span class="estado estado-pendiente">Pendiente</span></td>
+            <td data-label="Acciones" class="celda-acciones">
+              <button type="button" class="btn btn-exito btn-chico">Completar</button>
+              <button type="button" class="btn btn-peligro btn-chico">Eliminar</button>
             </td>
           </tr>
         </tbody>
         <tfoot>
           <tr>
-            <th scope="row" colspan="4">Total de tareas</th>
-            <td colspan="2">3 (2 pendientes, 1 completada)</td>
+            <th scope="row" colspan="4" data-label="Total de tareas">Total de tareas</th>
+            <td colspan="2" data-label="Resumen">3 (2 pendientes, 1 completada)</td>
           </tr>
         </tfoot>
       </table>
 
-      <p><a href="nueva-tarea.html">+ Agregar otra tarea</a></p>
+      <p class="acciones"><a class="btn btn-primario" href="nueva-tarea.html">+ Agregar otra tarea</a></p>
     </section>
 
-    <aside aria-labelledby="titulo-resumen">
+    <aside class="tarjeta" aria-labelledby="titulo-resumen">
       <h2 id="titulo-resumen">Próximos vencimientos</h2>
       <ol>
         <li>Preparar README - 18/11/2026</li>
-        <li>Entregar Sprint 1 - 20/11/2026</li>
-        <li>Estudiar para el examen - 25/11/2026</li>
+        <li>Entregar Sprint 2 - 27/11/2026</li>
+        <li>Estudiar para el examen - 05/12/2026</li>
       </ol>
     </aside>
   </main>
 
   <footer>
-    <p>&copy; 2026 Gestor de Tareas. Proyecto académico - Sprint 1.</p>
+    <p>&copy; 2026 Gestor de Tareas. Proyecto académico - Sprint 2.</p>
   </footer>
-
 </body>
 </html>

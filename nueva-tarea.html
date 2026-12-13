@@ -4,11 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nueva tarea | Gestor de Tareas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header>
-    <h1>Gestor de Tareas</h1>
+    <a class="marca" href="index.html">
+      <img src="img/logo.svg" alt="Logo del Gestor de Tareas: una marca de verificación blanca sobre fondo azul" width="48" height="48">
+      <span>Gestor de Tareas</span>
+    </a>
     <nav aria-label="Navegación principal">
       <ul>
         <li><a href="index.html">Inicio</a></li>
@@ -18,35 +26,35 @@
     </nav>
   </header>
 
-  <main>
-    <section aria-labelledby="titulo-form">
-      <h2 id="titulo-form">Registrar nueva tarea</h2>
+  <main id="contenido" class="layout-lateral">
+    <section class="tarjeta" aria-labelledby="titulo-form">
+      <h1 id="titulo-form">Registrar nueva tarea</h1>
       <p>Los campos marcados con <strong>*</strong> son obligatorios.</p>
 
-      <form action="tareas.html" method="post">
+      <form action="tareas.html" method="get">
 
         <fieldset>
           <legend>Datos de la tarea</legend>
 
-          <p>
-            <label for="titulo">Título *</label><br>
+          <p class="campo">
+            <label for="titulo">Título *</label>
             <input type="text" id="titulo" name="titulo" required minlength="3" maxlength="60"
-                   placeholder="Ej: Entregar informe de Sprint 1">
+                   placeholder="Ej: Entregar informe de Sprint 2">
           </p>
 
-          <p>
-            <label for="descripcion">Descripción</label><br>
-            <textarea id="descripcion" name="descripcion" rows="5" cols="40" maxlength="300"
+          <p class="campo">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" rows="5" maxlength="300"
                       placeholder="Detalles de la tarea (máx. 300 caracteres)"></textarea>
           </p>
 
-          <p>
-            <label for="fecha">Fecha límite *</label><br>
+          <p class="campo">
+            <label for="fecha">Fecha límite *</label>
             <input type="date" id="fecha" name="fecha" required>
           </p>
 
-          <p>
-            <label for="prioridad">Prioridad</label><br>
+          <p class="campo">
+            <label for="prioridad">Prioridad</label>
             <select id="prioridad" name="prioridad">
               <option value="">-- Selecciona una prioridad --</option>
               <option value="alta">Alta</option>
@@ -58,37 +66,41 @@
 
         <fieldset>
           <legend>Estado inicial *</legend>
-          <p>
-            <input type="radio" id="estado-pendiente" name="estado" value="pendiente" checked required>
-            <label for="estado-pendiente">Pendiente</label>
-          </p>
-          <p>
-            <input type="radio" id="estado-completada" name="estado" value="completada">
-            <label for="estado-completada">Completada</label>
+          <p class="opciones">
+            <span class="opcion">
+              <input type="radio" id="estado-pendiente" name="estado" value="pendiente" checked required>
+              <label for="estado-pendiente">Pendiente</label>
+            </span>
+            <span class="opcion">
+              <input type="radio" id="estado-completada" name="estado" value="completada">
+              <label for="estado-completada">Completada</label>
+            </span>
           </p>
         </fieldset>
 
         <fieldset>
           <legend>Notificación (opcional)</legend>
-          <p>
-            <label for="email">Correo para recordatorio</label><br>
+          <p class="campo">
+            <label for="email">Correo para recordatorio</label>
             <input type="email" id="email" name="email" placeholder="nombre@correo.com">
           </p>
-          <p>
-            <input type="checkbox" id="recordatorio" name="recordatorio" value="si">
-            <label for="recordatorio">Quiero recibir un recordatorio</label>
+          <p class="opciones">
+            <span class="opcion">
+              <input type="checkbox" id="recordatorio" name="recordatorio" value="si">
+              <label for="recordatorio">Quiero recibir un recordatorio</label>
+            </span>
           </p>
         </fieldset>
 
-        <p>
-          <button type="submit">Guardar tarea</button>
-          <button type="reset">Limpiar formulario</button>
+        <p class="acciones">
+          <button type="submit" class="btn btn-primario">Guardar tarea</button>
+          <button type="reset" class="btn btn-secundario">Limpiar formulario</button>
         </p>
 
       </form>
     </section>
 
-    <aside aria-labelledby="titulo-ayuda">
+    <aside class="tarjeta" aria-labelledby="titulo-ayuda">
       <h2 id="titulo-ayuda">Ayuda</h2>
       <ul>
         <li>El título debe tener al menos 3 caracteres.</li>
@@ -99,8 +111,7 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 Gestor de Tareas. Proyecto académico - Sprint 1.</p>
+    <p>&copy; 2026 Gestor de Tareas. Proyecto académico - Sprint 2.</p>
   </footer>
-
 </body>
 </html>
